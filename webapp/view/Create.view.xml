@@ -1,0 +1,605 @@
+<mvc:View
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:l="sap.ui.layout"
+    xmlns:u="sap.ui.unified"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:m="sap.m"
+    controllerName="zhrempskills.controller.Create"
+>
+    <l:Grid
+        id="grid"
+        defaultSpan="L12 M12 S12"
+        visible="true"
+        width="auto"
+    >
+        <l:content>
+            <f:SimpleForm
+                id="form"
+                class="editableForm"
+                columnsL="3"
+                columnsM="3"
+                editable="true"
+                emptySpanL="1"
+                emptySpanM="1"
+                labelSpanL="4"
+                labelSpanM="4"
+                layout="ResponsiveGridLayout"
+                maxContainerCols="3"
+                title=""
+            >
+                <f:content>
+                    <core:Title
+                        id="title1"
+                        text="Information"
+                    />
+                    <Label
+                        text="Employee ID"
+                        id="employeeIDLabel"
+                    />
+                    <Input
+                        id="employeeIDInput"
+                        value="{/ztrainner_mdSet/EmpId}"
+                        change=".onEmployeeIDChange"
+                        editable="true"
+                    />
+                    <Label
+                        text="Induction"
+                        id="inductionLabel"
+                    />
+                    <!-- <DatePicker
+                        id="InductionDate"
+                        value=""
+                        editable="true"
+                    /> -->
+                    <!-- <DatePicker
+                        id="dataPickerStartDate1"
+                        value=""
+                        editable="true"
+                    /> -->
+                    <DatePicker
+                        id="dataPickerStartDate1"
+                        value="{
+       'path': '{/ztrainner_mdSet/Induction}',
+        type: 'sap.ui.model.type.Date',
+        formatOptions: { pattern: 'dd-MM-yyyy' },
+        formatter: '.formatDate'
+    }"
+                        change="handleInduction"
+                    />
+                    <!-- <Input
+                        value="{/ztrainner_mdSet/Induction}"
+                        id="inductionInput"
+                        editable="true"
+                    /> -->
+                    <!-- <Label
+                        text="Fire Warden"
+                        id="fireWardenLabel"
+                    /> -->
+                    <!-- <Input
+                        value="{/ztrainner_mdSet/FireWarden}"
+                        id="fireWardenInput"
+                        editable="true"
+                    /> -->
+                    <!-- <DatePicker
+                        id="fireWardenInput"
+                        value=""
+                        editable="true"
+                    /> -->
+                    <Label
+                        text="Terminal"
+                        id="terminalLabel"
+                    />
+                    <ComboBox
+                        id="TerminalComboBox"
+                        selectedKey="{/ztrainner_mdSet/Terminal}"
+                        editable="true"
+                    >
+                        <items>
+                            <core:Item
+                                id="SCTTerminalItem"
+                                key="SCT"
+                                text="SCT"
+                            />
+                            <core:Item
+                                id="SICDTerminalItem"
+                                key="SICD"
+                                text="SICD"
+                            />
+                            <core:Item
+                                id="KCTTerminalItem"
+                                key="KCT"
+                                text="KCT"
+                            />
+                            <core:Item
+                                id="ICTTerminalItem"
+                                key="ICT"
+                                text="ICT"
+                            />
+                        </items>
+                    </ComboBox>
+                    <core:Title
+                        id="title2"
+                        text=""
+                    />
+                    <Label
+                        text="EmployeeName"
+                        id="nameLabel"
+                    />
+                    <Input
+                        id="EmployeenameInput"
+                        value="{/ztrainner_mdSet/EmpName}"
+                        editable="true"
+                    />
+                    <Label
+                        text="Department"
+                        id="departmentLabel"
+                    />
+                    <Input
+                        value="{/ztrainner_mdSet/Department}"
+                        id="departmentInput"
+                        editable="true"
+                    />
+                    <Label
+                        text="Joining Date"
+                        id="joiningDateLabel"
+                    />
+                    <DatePicker
+                        value="{path: '/ztrainner_mdSet/JoiningDate', type: 'sap.ui.model.type.DateTime', formatOptions: { UTC: true, style: 'medium' }}"
+                        id="joiningDatePicker"
+                        editable="true"
+                    />
+                    <!-- <Label
+                        text="Notes"
+                        id="notesLabel"
+                    />
+                    <TextArea
+                        value="{/ztrainner_mdSet/Notes}"
+                        id="notesTextArea"
+                        editable="true"
+                    /> -->
+
+                    <core:Title id="title3" />
+                    <Label
+                        text="Designation"
+                        id="designationLabel"
+                    />
+                    <Input
+                        value="{/ztrainner_mdSet/Desingation}"
+                        id="designationInput"
+                        editable="true"
+                    />
+                    <!-- <Label
+                        text="Fire Truck"
+                        id="fireTruckLabel"
+                    /> -->
+
+                    <!-- <Input
+                        value="{/ztrainner_mdSet/FireTruck}"
+                        id="fireTruckInput"
+                        editable="true"
+                    /> -->
+                    <!-- <DatePicker
+                        id="fireTruckInput"
+                        value=""
+                        editable="true"
+                    /> -->
+                    <Label
+                        text="Nationality"
+                        id="nationalityLabel"
+                    />
+                    <Input
+                        value="{/ztrainner_mdSet/Nationality}"
+                        id="nationalityInput"
+                        editable="true"
+                    />
+                    <Label
+                        text="Active"
+                        id="active"
+                    />
+                    <Input
+                        id="TerminalComboBox1"
+                        value="{/ztrainner_mdSet/Status}"
+                        editable="false"
+                    />
+                </f:content>
+            </f:SimpleForm>
+            <f:SimpleForm
+                id="form4"
+                class="editableForm"
+                columnsL="3"
+                columnsM="3"
+                editable="true"
+                emptySpanL="1"
+                emptySpanM="1"
+                labelSpanL="4"
+                labelSpanM="4"
+                layout="ResponsiveGridLayout"
+                maxContainerCols="2"
+                title=""
+            >
+                <f:content>
+                    <core:Title
+                        id="titleNotes"
+                        text="Notes"
+                    />
+                    
+                    <TextArea
+                        id="notesTextArea"
+                        value="{/ztrainner_mdSet/Notes}"
+                        editable="true"
+                        maxLength="200"
+                        growing="true" width="100%"
+                    >
+                        <layoutData>
+                            <!-- Makes the Notes text area full width -->
+                            <l:GridData span="L12 M12 S12" />
+                        </layoutData>
+                    </TextArea>
+                </f:content>
+            </f:SimpleForm>
+            <f:SimpleForm
+                id="form3"
+                class="editableForm"
+                columnsL="3"
+                columnsM="3"
+                editable="true"
+                emptySpanL="1"
+                emptySpanM="1"
+                labelSpanL="4"
+                labelSpanM="4"
+                layout="ResponsiveGridLayout"
+                maxContainerCols="3"
+                title=""
+            >
+                <f:content>
+                    <core:Title
+                        id="title4"
+                        text="LicenseDetails"
+                    />
+                    <Label
+                        id="labelEquipment"
+                        text="License Equipment"
+                    />
+                    <m:MultiComboBox
+                        id="LicenseCategoryComboBox"
+                        items="{LicenseCatDD>/}"
+                    >
+                        <core:ListItem
+                            id="Month_item"
+                            key="{LicenseCatDD>Key}"
+                            text="{LicenseCatDD>Text}"
+                            tooltip="{LicenseCatDD>Text}"
+                        />
+                    </m:MultiComboBox>
+                    <core:Title
+                        id="title5"
+                        text=""
+                    />
+                    <Label
+                        id="labelStartDate"
+                        text="License Starting Date"
+                    />
+                    <!-- <DatePicker
+                        id="dataPickerStartDate"
+                        value="{
+						'path': '/valueDP11',
+						'type': 'sap.ui.model.type.Date',
+						'formatOptions': {
+							'pattern': 'yyyy-MM-dd'
+						}
+					}"
+                        change="handleChange"
+                    /> -->
+
+                    <DatePicker
+                        id="dataPickerStartDate"
+                        value="{
+						'path':'/valueDP2',
+						'type':'sap.ui.model.type.Date',
+						'formatOptions': {
+							'pattern': 'dd-MM-yyyy'
+						}
+					}"
+                        change="handleChange"
+                    />
+                    <!-- <DatePicker
+                        id="dataPickerStartDate"
+                        value=""
+                        editable="true"
+                    /> -->
+                    <core:Title
+                        id="title6"
+                        text=""
+                    />
+
+                    <Label
+                        id="labelExipiryDate"
+                        text="License Expiry Date"
+                    />
+                    <!-- <DatePicker
+                        id="dataPickerExpiryDate"
+                        value="{
+						'path': '/valueDP11',
+						'type': 'sap.ui.model.type.Date',
+						'formatOptions': {
+							'pattern': 'yyyy-MM-dd'
+						}
+					}"
+                        change="handleChange2"
+                    /> -->
+                    <DatePicker
+                        id="dataPickerExpiryDate"
+                        value="{
+        path: '/valueDP11',
+        type: 'sap.ui.model.type.Date',
+        formatOptions: { pattern: 'dd-MM-yyyy' },
+        formatter: '.formatDate'
+    }"
+                        change="handleChange2"
+                    />
+                    <!-- <DatePicker
+                        id="dataPickerExpiryDate"
+                        editable="true"
+                    /> -->
+                </f:content>
+            </f:SimpleForm>
+            <Panel id="panel1">
+                <content>
+                    <Table
+                        id="idProductsTable"
+                        items="{ztrainneritem>/}"
+                        inset="false"
+                    >
+                        <headerToolbar>
+                            <OverflowToolbar>
+                                <content>
+                                    <Label
+                                        id="labelRequiredDetails"
+                                        text="Refresher Required"
+                                        design="Bold"
+                                    />
+                                    <ToolbarSpacer />
+                                    <Button
+                                        icon="sap-icon://add"
+                                        type="Emphasized"
+                                        text=""
+                                        press="fnAdd"
+                                    />
+                                </content>
+                            </OverflowToolbar>
+                        </headerToolbar>
+                        <columns>
+                            <Column
+                                minScreenWidth="Tablet"
+                                width="3rem"
+                                demandPopin="true"
+                                hAlign="Center"
+                            >
+                                <Label
+                                    id="labelRequiredEquipment"
+                                    text="Equipment"
+                                />
+                            </Column>
+                            <Column
+                                width="6rem"
+                                minScreenWidth="Tablet"
+                                demandPopin="true"
+                                hAlign="Center"
+                            >
+                                <Label
+                                    id="labelRequiredStartDate"
+                                    text="Starting Date"
+                                />
+                            </Column>
+                            <Column
+                                width="6rem"
+                                minScreenWidth="Tablet"
+                                demandPopin="true"
+                                hAlign="Center"
+                            >
+                                <Label
+                                    id="labelRequiredCompleteDate"
+                                    text="Completed Date"
+                                />
+                            </Column>
+                            <Column
+                                width="5rem"
+                                minScreenWidth="Tablet"
+                                demandPopin="true"
+                                hAlign="Center"
+                            >
+                                <Label
+                                    id="labelRequiredExipiryDate"
+                                    text="Expiry Date"
+                                />
+                            </Column>
+                            <Column
+                                width="5rem"
+                                minScreenWidth="Tablet"
+                                demandPopin="true"
+                                hAlign="Center"
+                            >
+                                <Label
+                                    id="tstats"
+                                    text="Trainig Status"
+                                />
+                            </Column>
+                            <Column
+                                width="5rem"
+                                minScreenWidth="Tablet"
+                                demandPopin="true"
+                                hAlign="Center"
+                            >
+                                <Label
+                                    id=""
+                                    text=""
+                                />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <!-- <m:MultiComboBox
+                                        id="RefresherComboBox"
+                                        items="{RefresherDD>/}"
+                                    >
+                                        <core:ListItem
+                                            id="Month_item2"
+                                            key="{ztrainneritem>Equiment}"
+                                            text="{RefresherDD>Text}"
+                                            tooltip="{RefresherDD>Text}"
+                                        />
+                                    </m:MultiComboBox> -->
+                                    <Select
+                                        id="newRefresherComboBox"
+                                        items="{RefresherDD>/}"
+                                        width="22rem"
+                                        change="OnChangeRefresher"
+                                        selectedKey="{ztrainneritem>Equiment}"
+                                    >
+                                        <core:Item
+                                            id="Profits-item"
+                                            key="{RefresherDD>Key}"
+                                            text="{RefresherDD>Text}"
+                                            tooltip="{RefresherDD>Text}"
+                                        />
+                                    </Select>
+                                    <!-- <DatePicker
+                                        id="dataPickerRequiredStartDate"
+                                        value="{ztrainneritem>StartDate}"
+                                        change="handleChange4"
+                                    /> -->
+                                    <!-- value="{ztrainneritem>StartDate}" -->
+                                    <DatePicker
+                                        id="dataPickerRequiredStartDate"
+                                        value="{
+                                              path: 'ztrainneritem>StartDate',
+                                              type: 'sap.ui.model.type.Date',
+                                              formatOptions: { pattern: 'dd-MM-yyyy' }
+                                              
+                                           }"
+                                        change="handleChange4"
+                                    />
+                                    <DatePicker
+                                        id="dataPickerRequiredCompletedDate"
+                                        value="{
+        path: 'ztrainneritem>CompDate',
+        type: 'sap.ui.model.type.Date',
+        formatOptions: { pattern: 'dd-MM-yyyy' }
+       
+    }"
+                                        change="onhandleComplete"
+                                    />
+
+                                    <!-- <DatePicker
+                                        id="dataPickerRequiredEndDate"
+                                        value="{ztrainneritem>EndDate}"
+                                        change="onhandleEvent"
+                                    /> -->
+                                    <!-- value="{ztrainneritem>EndDate}" -->
+                                    <DatePicker
+                                        id="dataPickerRequiredEndDate"
+                                        value="{
+        path: 'ztrainneritem>EndDate',
+        type: 'sap.ui.model.type.Date',
+        formatOptions: { pattern: 'dd-MM-yyyy' }
+       
+    }"
+                                        change="onhandleEvent"
+                                    />
+                                    <Select
+                                        id="valid"
+                                        items="{ValidDD>/}"
+                                        width="22rem"
+                                        change="onChangeValide"
+                                        selectedKey="{ztrainneritem>TStatus}"
+                                    >
+                                        <core:Item
+                                            id="Profitsitem"
+                                            key="{ValidDD>Key}"
+                                            text="{ValidDD>Text}"
+                                            tooltip="{ValidDD>Text}"
+                                        />
+                                    </Select>
+                                    <core:Icon
+                                        id="icon"
+                                        src="sap-icon://sys-cancel"
+                                        hoverColor="#f00"
+                                        color="#999"
+                                        press="onItemDelete"
+                                    />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </content>
+            </Panel>
+            <f:SimpleForm
+                id="form2"
+                class="editableForm"
+                columnsL="3"
+                columnsM="3"
+                editable="true"
+                emptySpanL="1"
+                emptySpanM="1"
+                labelSpanL="4"
+                labelSpanM="4"
+                layout="ResponsiveGridLayout"
+                maxContainerCols="3"
+                title=""
+            >
+                <f:content>
+                    <core:Title
+                        id="title7"
+                        text="Accident Training Refresher"
+                    />
+                    <Label
+                        id="labelSchedule"
+                        text="Equipment"
+                    />
+                    <Input
+                        id="InputSchedule"
+                        placeholder=" Enter Equipment"
+                        editable="true"
+                    />
+                    <core:Title id="title8" />
+                    <Label
+                        id="ScheduledStartDate"
+                        text="Starting Date"
+                    />
+                    <!-- <DatePicker id="dataPickerScheduledStartDate" /> -->
+                    <DatePicker
+                        id="dataPickerScheduledStartDate"
+                        value="{
+       'path': '/valueDP11',
+        type: 'sap.ui.model.type.Date',
+        formatOptions: { pattern: 'dd-MM-yyyy' },
+        formatter: '.formatDate'
+    }"
+                        change="handlescheduled"
+                    />
+                    <core:Title id="title9" />
+                    <Label
+                        id="labelScheduledExipiryDate"
+                        text="Expiry Date"
+                    />
+                    <DatePicker
+                        id="dataPickerScheduledExpiryDate"
+                        value="{
+       'path': '/valueDP11',
+        type: 'sap.ui.model.type.Date',
+        formatOptions: { pattern: 'dd-MM-yyyy' },
+        formatter: '.formatDate'
+    }"
+                        change="handlescheduled1"
+                    />
+                    <!-- <DatePicker id="dataPickerScheduledExpiryDate" /> -->
+                </f:content>
+            </f:SimpleForm>
+        </l:content>
+    </l:Grid>
+</mvc:View>

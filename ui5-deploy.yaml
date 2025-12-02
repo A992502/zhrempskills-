@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: zhrempskills
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: GRD
+          url: http://vhgldgrdci.sap.gulftainer.com:8000
+          client: '100'
+          scp: true
+        app:
+          name: ZHREMPSKILLS
+          description: Employee Training and Skills
+          package: ZFIORI1
+          transport: GRDK921747
+        exclude:
+          - /test/

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZMASTER_ODATA_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ztrainner_md" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="EmpId"/>
+                </Key>
+                <Property Name="EmpId" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No."/>
+                <Property Name="EmpName" Type="Edm.String" MaxLength="30" sap:unicode="false" sap:label="Employee Name"/>
+                <Property Name="Desingation" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Designation"/>
+                <Property Name="TrainingLoc" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Training Location"/>
+                <Property Name="LicenseCat" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="License Category"/>
+                <Property Name="Refresher" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Fresher"/>
+                <Property Name="Induction" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:label="Induction"/>
+                <Property Name="Department" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="department"/>
+                <Property Name="FireTruck" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Fire Truck"/>
+                <Property Name="FireWarden" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Fire Warden"/>
+                <Property Name="JoiningDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="joining_date"/>
+                <Property Name="Nationality" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="NATIONALITY"/>
+                <Property Name="Terminal" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Terminal"/>
+                <Property Name="AvailOfTrainee" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Available of Trainee"/>
+                <Property Name="Notes" Type="Edm.String" MaxLength="200" sap:unicode="false" sap:label="Notes"/>
+                <Property Name="LicEquip" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="License Equipment"/>
+                <Property Name="LicEquipStartdate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="License Equipment Starting Date"/>
+                <Property Name="LicEquipExpirydate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="License Equipment Expiry Date"/>
+                <Property Name="LicAttach" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="License Attachment"/>
+                <Property Name="RefReqEquip" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Refresher Required Equipment"/>
+                <Property Name="RefReqStartdate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Refresher Required Starting Date"/>
+                <Property Name="RefReqExpirydate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Refresher Required Expiry Date"/>
+                <Property Name="RefReqAttach" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Refresher Required Attachment"/>
+                <Property Name="RefCompEquip" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Refresher Completed Equipment"/>
+                <Property Name="RefCompStartdate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Refresher Completed Starting Date"/>
+                <Property Name="RefCompExpirydate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Refresher Completed Expiry Date"/>
+                <Property Name="RefCompAttach" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Refresher Completed Attachment"/>
+                <Property Name="SchedTrainEquip" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Scheduled Training Equipment"/>
+                <Property Name="SchedTrainStartdate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Scheduled Training Starting Date"/>
+                <Property Name="SchedTrainExpirydate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Scheduled Training Expiry Date"/>
+                <Property Name="SchedTrainAttach" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Scheduled Training Attachment"/>
+            </EntityType>
+            <EntityContainer Name="ZMASTER_ODATA_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="ztrainner_mdSet" EntityType="ZMASTER_ODATA_SRV.ztrainner_md" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <atom:link rel="self" href="http://vhgldgrdci.sap.gulftainer.com:8000/sap/opu/odata/sap/ZMASTER_ODATA_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://vhgldgrdci.sap.gulftainer.com:8000/sap/opu/odata/sap/ZMASTER_ODATA_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

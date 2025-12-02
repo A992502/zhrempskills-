@@ -1,0 +1,31 @@
+<mvc:View
+    controllerName="zhrempskills.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page2"
+        title="{i18n>title}"
+    >
+        <mvc:XMLView
+            id="ListView"
+            viewName="zhrempskills.view.Create"
+        />
+        <footer>
+            <Bar id="fbar">
+                <contentRight>
+                    <Button
+                        id="idbt1"
+                        text="Save"
+                        press=".onSave"
+                    />
+                    <Button
+                        id="idClearButton"
+                        text="Clear"
+                        press=".onClear"
+                    />
+                </contentRight>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>
